@@ -1,0 +1,212 @@
+[
+  {
+    "id": 1,
+    "category": "OAuth 2.0 / Security",
+    "english": "We implemented OAuth 2.0 with JWT for stateless token validation, ensuring secure API-led connectivity across all microservices.",
+    "translation": "Implementamos OAuth 2.0 com JWT para validação de token sem estado, garantindo conectividade segura baseada em APIs em todos os microsserviços.",
+    "tip": "Use 'stateless token validation' para demonstrar conhecimento em arquiteturas distribuídas sem banco de sessões."
+  },
+  {
+    "id": 2,
+    "category": "CloudHub 2.0",
+    "english": "CloudHub 2.0 provides containerized runtime deployment with private spaces, simplifying secure ingress and egress traffic management.",
+    "translation": "O CloudHub 2.0 fornece implantação de runtime conteinerizada com espaços privados, simplificando o gerenciamento seguro de tráfego de entrada e saída.",
+    "tip": "Destaque 'private spaces' e 'ingress/egress' ao falar sobre segurança em nuvem."
+  },
+  {
+    "id": 3,
+    "category": "DataWeave",
+    "english": "I optimized memory utilization in DataWeave by streaming large JSON payloads instead of loading entire datasets into heap memory.",
+    "translation": "Otimizei a utilização de memória no DataWeave fazendo streaming de payloads JSON grandes em vez de carregar conjuntos de dados inteiros na memória heap.",
+    "tip": "Mencionar 'streaming' e 'heap memory' impressiona arquitetos em entrevistas técnicas de MuleSoft."
+  },
+  {
+    "id": 4,
+    "category": "SAP CPI",
+    "english": "In this integration scenario, SAP CPI acts as the cloud mediator, bridging enterprise systems with secure message routing and mapping.",
+    "translation": "Neste cenário de integração, o SAP CPI atua como o mediador em nuvem, unindo sistemas corporativos com roteamento e mapeamento seguro de mensagens.",
+    "tip": "Use 'cloud mediator' e 'message routing' ao explicar migração ou hibridização com SAP."
+  },
+  {
+    "id": 5,
+    "category": "Behavioral / STAR",
+    "english": "When faced with recurring production bottlenecks, I conducted a deep root-cause analysis and redesigned the integration pattern to handle asynchronous message queuing.",
+    "translation": "Ao enfrentar gargalos recorrentes em produção, conduzi uma análise profunda de causa raiz e reprojetei o padrão de integração para lidar com enfileiramento de mensagens assíncronas.",
+    "tip": "Estrutura STAR clássica: 'faced with', 'conducted a deep root-cause analysis', 'redesigned'."
+  },
+  {
+    "id": 6,
+    "category": "API-led Connectivity",
+    "english": "Our architecture follows an API-led connectivity approach, separating System, Process, and Experience layers to promote reusability and agility.",
+    "translation": "Nossa arquitetura segue uma abordagem de conectividade orientada a API, separando as camadas System, Process e Experience para promover reutilização e agilidade.",
+    "tip": "Os três pilares (System, Process, Experience) são essenciais em qualquer entrevista MuleSoft."
+  },
+  {
+    "id": 7,
+    "category": "API Security / OIDC",
+    "english": "We integrated OpenID Connect alongside OAuth 2.0 to handle federated user identity and SSO across multi-tenant cloud environments.",
+    "translation": "Integramos OpenID Connect junto com OAuth 2.0 para gerenciar identidade de usuário federada e SSO em ambientes de nuvem multilocatários.",
+    "tip": "Diferencie OAuth 2.0 (autorização) de OIDC/JWT (autenticação/identidade)."
+  },
+  {
+    "id": 8,
+    "category": "CloudHub 2.0",
+    "english": "We configured object store v2 for persistent distributed state management across clustered Mule runtime replicas.",
+    "translation": "Configuramos o Object Store v2 para gerenciamento de estado distribuído persistente em réplicas de runtime Mule em cluster.",
+    "tip": "Crucial para explicar como lida com idempotência e concorrência em alta disponibilidade."
+  },
+  {
+    "id": 9,
+    "category": "DataWeave",
+    "english": "By leveraging tail recursion and modular DataWeave functions, we drastically reduced transformation latency for high-throughput payloads.",
+    "translation": "Aproveitando a recursão de cauda e funções modulares do DataWeave, reduzimos drasticamente a latência de transformação para payloads de alto rendimento.",
+    "tip": "Use 'high-throughput payloads' para denotar volumes grandes de dados."
+  },
+  {
+    "id": 10,
+    "category": "SAP CPI",
+    "english": "We established secure connectivity between MuleSoft and SAP CPI using Mutual TLS (mTLS) certificates and client credential grants.",
+    "translation": "Estabelecemos conectividade segura entre MuleSoft e SAP CPI usando certificados Mutual TLS (mTLS) e concessões de credenciais de cliente.",
+    "tip": "mTLS é o padrão ouro para integração corporativa segura B2B/A2A."
+  },
+  {
+    "id": 11,
+    "category": "AI Agents / MCP",
+    "english": "We designed custom Model Context Protocol (MCP) servers to allow AI coding assistants to securely query internal enterprise APIs.",
+    "translation": "Projetamos servidores MCP (Model Context Protocol) personalizados para permitir que assistentes de IA consultem APIs corporativas internas com segurança.",
+    "tip": "Tópico moderno e de ponta (MCP) para demonstrar visão de vanguarda em arquitetura de IA."
+  },
+  {
+    "id": 12,
+    "category": "Behavioral / STAR",
+    "english": "To mitigate latency issues during peak traffic, we implemented an aggressive caching strategy using Redis as an offloaded distributed cache.",
+    "translation": "Para mitigar problemas de latência durante o pico de tráfego, implementamos uma estratégia de cache agressiva usando Redis como um cache distribuído descarregado.",
+    "tip": "Demonstra proatividade técnica e foco em performance sob estresse."
+  },
+  {
+    "id": 13,
+    "category": "API Security",
+    "english": "We enforced rate limiting, spike control, and client application enforcement policies via Anypoint API Manager to protect backend services.",
+    "translation": "Aplicamos políticas de limitação de taxa, controle de pico e aplicação de aplicativos clientes via Anypoint API Manager para proteger serviços de backend.",
+    "tip": "Termos como 'rate limiting' e 'spike control' são obrigatórios em segurança de APIs."
+  },
+  {
+    "id": 14,
+    "category": "Integration Architecture",
+    "english": "We adopted an asynchronous event-driven architecture using Kafka for decoupled message publishing and real-time event streaming.",
+    "translation": "Adotamos uma arquitetura orientada a eventos assíncrona usando Kafka para publicação de mensagens desacoplada e streaming de eventos em tempo real.",
+    "tip": "A distinção entre síncrono (REST/HTTP) e assíncrono (Kafka/AMQP) é pauta garantida."
+  },
+  {
+    "id": 15,
+    "category": "CloudHub 2.0",
+    "english": "Automatic failover and multi-region deployment ensure zero downtime during cloud infrastructure maintenance windows.",
+    "translation": "O failover automático e a implantação multi-região garantem tempo de inatividade zero durante as janelas de manutenção da infraestrutura em nuvem.",
+    "tip": "Essencial para vagas Sênior/Principal Architect."
+  },
+  {
+    "id": 16,
+    "category": "DataWeave",
+    "english": "DataWeave 2.0 enables concise transformations, pattern matching, and native JSON-to-XML mapping with exceptional performance.",
+    "translation": "O DataWeave 2.0 permite transformações concisas, correspondência de padrões (pattern matching) e mapeamento nativo de JSON para XML com desempenho excepcional.",
+    "tip": "Mostra domínio específico da ferramenta principal do ecossistema MuleSoft."
+  },
+  {
+    "id": 17,
+    "category": "SAP CPI",
+    "english": "We mapped SOAP-based legacy IDocs from SAP ECC to RESTful JSON APIs consumed by modern cloud applications.",
+    "translation": "Mapeamos IDocs legados baseados em SOAP do SAP ECC para APIs JSON RESTful consumidas por aplicativos modernos em nuvem.",
+    "tip": "Cenário clássico de integração SAP com sistemas modernos."
+  },
+  {
+    "id": 18,
+    "category": "Behavioral / STAR",
+    "english": "When a critical production incident occurred, I led a cross-functional triage team to isolate the faulty upstream dependency within minutes.",
+    "translation": "Quando ocorreu um incidente crítico de produção, liderei uma equipe de triagem multifuncional para isolar a dependência upstream defeituosa em minutos.",
+    "tip": "Uso de 'cross-functional triage team' e 'upstream dependency'."
+  },
+  {
+    "id": 19,
+    "category": "API Security",
+    "english": "We protect sensitive customer data by applying payload masking and tokenization policies at the API gateway perimeter.",
+    "translation": "Protegemos dados confidenciais de clientes aplicando políticas de mascaramento de payload e tokenização no perímetro do gateway de API.",
+    "tip": "Excelente para tópicos de LGPD/GDPR e segurança de dados."
+  },
+  {
+    "id": 20,
+    "category": "Integration Architecture",
+    "english": "We designed idempotent message processors to guarantee exactly-once delivery semantics even in the event of network retries.",
+    "translation": "Projetamos processadores de mensagens idempotentes para garantir semântica de entrega exatamente uma vez (exactly-once) mesmo em caso de novas tentativas de rede.",
+    "tip": "Conceito avançado de arquitetura distribuída ('idempotent' e 'exactly-once')."
+  },
+  {
+    "id": 21,
+    "category": "CloudHub 2.0",
+    "english": "We utilize Anypoint Monitoring and custom alerting rules to proactively detect memory leaks and high CPU usage in production.",
+    "translation": "Utilizamos o Anypoint Monitoring e regras de alerta personalizadas para detectar proativamente vazamentos de memória e alto uso de CPU em produção.",
+    "tip": "Mostra preocupação com observabilidade e SRE."
+  },
+  {
+    "id": 22,
+    "category": "DataWeave",
+    "english": "We wrote reusable DataWeave custom modules to standardize error handling and logging structures across all integration flows.",
+    "translation": "Escrevemos módulos personalizados reutilizáveis em DataWeave para padronizar o tratamento de erros e estruturas de log em todos os fluxos de integração.",
+    "tip": "Indica maturidade de engenharia de software aplicada a integrações."
+  },
+  {
+    "id": 23,
+    "category": "API-led Connectivity",
+    "english": "System APIs abstract complex backend databases, exposing clean and consistent REST contracts to process layer applications.",
+    "translation": "As APIs de sistema abstraem bancos de dados de backend complexos, expondo contratos REST limpos e consistentes para aplicativos da camada de processo.",
+    "tip": "Definição perfeita do conceito de System API no modelo MuleSoft."
+  },
+  {
+    "id": 24,
+    "category": "OAuth 2.0 / Security",
+    "english": "We implemented client credentials grant type for machine-to-machine secure service authentication without user intervention.",
+    "translation": "Implementamos o tipo de concessão de credenciais de cliente para autenticação de serviço segura máquina a máquina sem intervenção do usuário.",
+    "tip": "Indispensável para integrações backend-to-backend."
+  },
+  {
+    "id": 25,
+    "category": "Behavioral / STAR",
+    "english": "To accelerate delivery cycles, I introduced CI/CD pipelines with automated MUnit testing and quality gates before deployment.",
+    "translation": "Para acelerar os ciclos de entrega, introduzi pipelines de CI/CD com testes MUnit automatizados e portões de qualidade antes do deploy.",
+    "tip": "Demonstra domínio de DevOps e qualidade de código."
+  },
+  {
+    "id": 26,
+    "category": "SAP CPI",
+    "english": "We leveraged SAP Cloud Connector to establish a secure tunnel between on-premise SAP S/4HANA and cloud integration flows.",
+    "translation": "Aproveitamos o SAP Cloud Connector para estabelecer um túnel seguro entre o SAP S/4HANA on-premise e os fluxos de integração em nuvem.",
+    "tip": "Fundamental para qualquer arquiteto que interaja com o ecossistema SAP."
+  },
+  {
+    "id": 27,
+    "category": "AI Agents / MCP",
+    "english": "Our next-generation integration platform exposes semantic search endpoints so autonomous LLM agents can discover enterprise services.",
+    "translation": "Nossa plataforma de integração de próxima geração expõe endpoints de busca semântica para que agentes LLM autônomos possam descobrir serviços corporativos.",
+    "tip": "Inovação tecnológica de ponta combinando arquitetura de APIs com GenAI."
+  },
+  {
+    "id": 28,
+    "category": "API Security",
+    "english": "We enforced strict CORS headers and JSON schema validation at the API gateway to prevent injection attacks and malformed requests.",
+    "translation": "Aplicamos cabeçalhos CORS restritos e validação de schema JSON no gateway de API para evitar ataques de injeção e requisições malformadas.",
+    "tip": "Prática padrão de segurança corporativa."
+  },
+  {
+    "id": 29,
+    "category": "Integration Architecture",
+    "english": "We designed a robust dead-letter queue mechanism to capture failed transactions and enable automated replay after debugging.",
+    "translation": "Projetamos um mecanismo robusto de fila de mensagens mortas (DLQ) para capturar transações com falha e permitir repetição automatizada após depuração.",
+    "tip": "Essencial para resiliência de sistemas distribuídos."
+  },
+  {
+    "id": 30,
+    "category": "Behavioral / STAR",
+    "english": "By mentoring junior developers on best practices and design patterns, I improved team velocity and reduced code review turnaround time.",
+    "translation": "Ao mentorar desenvolvedores juniores em melhores práticas e padrões de design, melhorei a velocidade da equipe e reduzi o tempo de revisão de código.",
+    "tip": "Essencial para demonstrar perfil de liderança técnica sênior."
+  }
+]
