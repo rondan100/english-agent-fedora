@@ -27,10 +27,13 @@ O código é organizado por **contexto de domínio** aplicando os padrões **Rep
     │   ├── providers.py          # EdgeTTSProvider, GeminiTTSProvider, GoogleFallbackProvider
     │   ├── player.py             # AudioPlayer (controle thread-safe de ffplay/mpv)
     │   └── service.py            # TTSService (orquestra Strategy + Cache + Fallback)
+    ├── obsidian/
+    │   ├── builder.py            # ObsidianLinkBuilder (obsidian://, [[wikilinks]]) + ObsidianNoteBuilder
+    │   └── service.py            # ObsidianService (upsert no vault, Study Hub MOC e exportação)
     └── ui/
-        ├── popup.py              # PopupWidget (card flutuante dark mode)
-        ├── dialogs.py            # SettingsDialog (intervalo, voz, chave IA) e AIGeneratorDialog
-        └── tray_app.py           # TechEnglishTrayApp (composition root, tray e timer)
+        ├── popup.py              # PopupWidget (card flutuante dark mode + ações Obsidian)
+        ├── dialogs.py            # SettingsDialog (intervalo, voz, IA, Obsidian) e AIGeneratorDialog
+        └── tray_app.py           # TechEnglishTrayApp (composition root, tray, exportação e timer)
 ```
 
 ---
@@ -57,6 +60,19 @@ Você pode gerar sua chave gratuitamente no [Google AI Studio](https://aistudio.
    *(O arquivo `.env` já está no `.gitignore` e nunca sobe para o GitHub.)*
 
 > A chave da IA habilita tanto a **geração de novas frases** (`gemini-2.5-flash`) quanto o motor opcional **Gemini TTS** (`gemini-2.5-flash-preview-tts`). Sem a chave, o app funciona normalmente usando o **Edge TTS (`MultilingualNeural`)** grátis.
+
+---
+
+## 📝 Integração com Obsidian (Links e Notas de Estudo)
+
+Você pode criar links e notas de estudo com *active recall* (callouts recolhíveis `> [!note]-` e `> [!tip]-`, checklists de *shadowing* e índice **Tech English Hub**) diretamente no seu Vault do Obsidian:
+
+1. Abra **Configurações (Intervalo, Voz, IA e Obsidian)...** no ícone da bandeja.
+2. Informe o **Nome do Vault** e/ou selecione a **Pasta do Vault** (ex.: `/home/usuario/Obsidian/Estudos`), a subpasta de notas (padrão `Tech English`) e o modo (**Por categoria + Study Hub** ou **Uma nota por frase + Study Hub**).
+3. No popup de cada frase:
+   - **📝 Estudar no Obsidian**: cria/atualiza a nota Markdown no seu vault (sem duplicar frases) e abre direto no Obsidian via `obsidian://open` (ou via `obsidian://new` se só o nome do Vault estiver definido).
+   - **🔗 Copiar Link**: copia o `[[wikilink]]` + link clicável `[...](obsidian://open?...)` pronto para colar em qualquer nota.
+4. No menu da bandeja, use **📚 Exportar Banco para o Obsidian** para gerar o `Tech English Hub.md` com links para todas as categorias e frases de uma vez.
 
 ---
 

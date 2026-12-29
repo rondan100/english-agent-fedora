@@ -7,7 +7,9 @@ from PySide6.QtCore import QObject, QTimer, Signal
 from PySide6.QtWidgets import (
     QComboBox,
     QDialog,
+    QFileDialog,
     QFormLayout,
+    QFrame,
     QHBoxLayout,
     QLabel,
     QLineEdit,
@@ -17,8 +19,10 @@ from PySide6.QtWidgets import (
 )
 
 from tech_english.config import (
+    DEFAULT_OBSIDIAN_FOLDER,
     EDGE_VOICES,
     GEMINI_VOICES,
+    OBSIDIAN_NOTE_MODES,
     SPEECH_RATES,
     AppConfig,
 )
@@ -59,8 +63,8 @@ class SettingsDialog(QDialog):
         self._init_ui()
 
     def _init_ui(self) -> None:
-        self.setWindowTitle("Configurações (Intervalo, Voz e IA)")
-        self.setMinimumWidth(460)
+        self.setWindowTitle("Configurações (Intervalo, Voz, IA e Obsidian)")
+        self.setMinimumWidth(500)
 
         layout = QVBoxLayout(self)
         form = QFormLayout()
@@ -102,6 +106,45 @@ class SettingsDialog(QDialog):
         self.btn_toggle_key.clicked.connect(self._toggle_key_visibility)
         key_row.addWidget(self.btn_toggle_key)
         form.addRow("Chave API Gemini:", key_row)
+
+        # Separator for Obsidian section
+        sep = QFrame()
+        sep.setFrameShape(QFrame.HLine)
+        sep.setFrameShadow(QFrame.Sunken)
+        form.addRow(sep)
+
+        obsidian_header = QLabel("<b>Obsidian (Notas e Links de Estudo)</b>")
+        form.addRow(obsidian_header)
+
+        self.obsidian_vault_input = QLineEdit()
+        self.obsidian_vault_input.setText(self.config.obsidian_vault_name)
+        self.obsidian_vault_input.setPlaceholderText("Ex: Estudos (opcional se informar a pasta)")
+        form.addRow("Nome do Vault:", self.obsidian_vault_input)
+
+        vault_path_row = QHBoxLayout()
+        self.obsidian_path_input = QLineEdit()
+        self.obsidian_path_input.setText(self.config.obsidian_vault_path)
+        self.obsidian_path_input.setPlaceholderText("Ex: /home/usuario/Obsidian/Estudos")
+        vault_path_row.addWidget(self.obsidian_path_input)
+
+        btn_browse_vault = QPushButton("Procurar...")
+        btn_browse_vault.setFixedWidth(86)
+        btn_browse_vault.clicked.connect(self._browse_obsidian_vault)
+        vault_path_row.addWidget(btn_browse_vault)
+        form.addRow("Pasta do Vault:", vault_path_row)
+
+        self.obsidian_folder_input = QLineEdit()
+        self.obsidian_folder_input.setText(self.config.obsidian_folder or DEFAULT_OBSIDIAN_FOLDER)
+        self.obsidian_folder_input.setPlaceholderText("Tech English")
+        form.addRow("Subpasta das Notas:", self.obsidian_folder_input)
+
+        self.obsidian_mode_combo = QComboBox()
+        for mode_val, mode_label in OBSIDIAN_NOTE_MODES:
+            self.obsidian_mode_combo.addItem(mode_label, mode_val)
+        mode_idx = self.obsidian_mode_combo.findData(self.config.obsidian_note_mode)
+        if mode_idx >= 0:
+            self.obsidian_mode_combo.setCurrentIndex(mode_idx)
+        form.addRow("Organização:", self.obsidian_mode_combo)
 
         layout.addLayout(form)
 
@@ -176,6 +219,17 @@ class SettingsDialog(QDialog):
         engine = self.engine_combo.currentData()
         self._selected_voices[engine] = self.voice_combo.currentData()
 
+    def _browse_obsidian_vault(self) -> None:
+        current = self.obsidian_path_input.text().strip() or ""
+        folder = QFileDialog.getExistingDirectory(
+            self, "Selecionar pasta do Vault do Obsidian", current
+        )
+        if folder:
+            self.obsidian_path_input.setText(folder)
+            if not self.obsidian_vault_input.text().strip():
+                from pathlib import Path
+                self.obsidian_vault_input.setText(Path(folder).name)
+
     def _build_config_from_inputs(self) -> AppConfig:
         return AppConfig(
             interval_min=self.spin_interval.value(),
@@ -184,6 +238,10 @@ class SettingsDialog(QDialog):
             gemini_voice=self._selected_voices["gemini"],
             speech_rate=self.rate_combo.currentData(),
             gemini_api_key=self.api_key_input.text().strip(),
+            obsidian_vault_name=self.obsidian_vault_input.text().strip(),
+            obsidian_vault_path=self.obsidian_path_input.text().strip(),
+            obsidian_folder=self.obsidian_folder_input.text().strip() or DEFAULT_OBSIDIAN_FOLDER,
+            obsidian_note_mode=self.obsidian_mode_combo.currentData(),
         )
 
     def _refresh_cache_button(self) -> None:

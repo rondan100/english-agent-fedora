@@ -18,6 +18,13 @@ DEFAULT_TTS_ENGINE = "edge"
 DEFAULT_EDGE_VOICE = "en-US-AndrewMultilingualNeural"
 DEFAULT_GEMINI_VOICE = "Charon"
 DEFAULT_SPEECH_RATE = "+0%"
+DEFAULT_OBSIDIAN_FOLDER = "Tech English"
+DEFAULT_OBSIDIAN_NOTE_MODE = "category"
+
+OBSIDIAN_NOTE_MODES: list[tuple[str, str]] = [
+    ("category", "Por categoria + Study Hub (Recomendado)"),
+    ("phrase", "Uma nota por frase + Study Hub"),
+]
 
 EDGE_VOICES: list[tuple[str, str]] = [
     ("en-US-AndrewMultilingualNeural", "Andrew (US · Masculina · Natural)"),
@@ -72,6 +79,17 @@ class AppConfig:
     gemini_voice: str = DEFAULT_GEMINI_VOICE
     speech_rate: str = DEFAULT_SPEECH_RATE
     gemini_api_key: str = ""
+    obsidian_vault_name: str = ""
+    obsidian_vault_path: str = ""
+    obsidian_folder: str = DEFAULT_OBSIDIAN_FOLDER
+    obsidian_note_mode: str = DEFAULT_OBSIDIAN_NOTE_MODE
+
+    def resolve_obsidian_vault_name(self) -> str:
+        if self.obsidian_vault_name.strip():
+            return self.obsidian_vault_name.strip()
+        if self.obsidian_vault_path.strip():
+            return Path(self.obsidian_vault_path.strip()).name
+        return ""
 
     def resolve_gemini_api_key(self, env_path: Path = ENV_FILE) -> str:
         """Resolve API key with priority: saved config > env var > project .env file."""
@@ -110,6 +128,10 @@ class ConfigRepository:
                 gemini_voice=str(data.get("gemini_voice", DEFAULT_GEMINI_VOICE)),
                 speech_rate=str(data.get("speech_rate", DEFAULT_SPEECH_RATE)),
                 gemini_api_key=str(data.get("gemini_api_key", "")),
+                obsidian_vault_name=str(data.get("obsidian_vault_name", "")),
+                obsidian_vault_path=str(data.get("obsidian_vault_path", "")),
+                obsidian_folder=str(data.get("obsidian_folder", DEFAULT_OBSIDIAN_FOLDER)),
+                obsidian_note_mode=str(data.get("obsidian_note_mode", DEFAULT_OBSIDIAN_NOTE_MODE)),
             )
         except Exception:
             return AppConfig()

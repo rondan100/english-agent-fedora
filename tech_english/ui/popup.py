@@ -3,7 +3,7 @@ from __future__ import annotations
 import threading
 from typing import Callable
 
-from PySide6.QtCore import Qt, Signal
+from PySide6.QtCore import Qt, QTimer, Signal
 from PySide6.QtWidgets import (
     QApplication,
     QFrame,
@@ -15,6 +15,7 @@ from PySide6.QtWidgets import (
 )
 
 from tech_english.config import AppConfig
+from tech_english.obsidian import ObsidianService
 from tech_english.phrases import Phrase
 from tech_english.tts import AudioPlayer, TTSService
 
@@ -29,14 +30,18 @@ class PopupWidget(QWidget):
         phrase: Phrase,
         tts_service: TTSService,
         audio_player: AudioPlayer,
+        obsidian_service: ObsidianService,
         config_provider: Callable[[], AppConfig],
+        phrases_provider: Callable[[], list[Phrase]],
         on_repeat: Callable[[Phrase], None],
     ):
         super().__init__()
         self.phrase = phrase
         self.tts_service = tts_service
         self.audio_player = audio_player
+        self.obsidian_service = obsidian_service
         self.config_provider = config_provider
+        self.phrases_provider = phrases_provider
         self.on_repeat = on_repeat
         self.audio_state_changed.connect(self._on_audio_state_changed)
         self._init_ui()
@@ -80,6 +85,12 @@ class PopupWidget(QWidget):
             }
             QPushButton#play:hover {
                 background-color: #38a169;
+            }
+            QPushButton#obsidian {
+                background-color: #6b46c1;
+            }
+            QPushButton#obsidian:hover {
+                background-color: #805ad5;
             }
         """)
 
@@ -157,7 +168,23 @@ class PopupWidget(QWidget):
 
         main_layout.addLayout(actions_layout)
 
-        # Subtle audio warning/status label (shown only on fallback or error)
+        # Obsidian study link actions
+        obsidian_layout = QHBoxLayout()
+        obsidian_layout.setSpacing(8)
+
+        self.btn_obsidian = QPushButton("📝 Estudar no Obsidian")
+        self.btn_obsidian.setObjectName("obsidian")
+        self.btn_obsidian.clicked.connect(self.open_in_obsidian)
+        obsidian_layout.addWidget(self.btn_obsidian)
+
+        self.btn_copy_link = QPushButton("🔗 Copiar Link")
+        self.btn_copy_link.setObjectName("secondary")
+        self.btn_copy_link.clicked.connect(self.copy_obsidian_link)
+        obsidian_layout.addWidget(self.btn_copy_link)
+
+        main_layout.addLayout(obsidian_layout)
+
+        # Subtle status/warning label (audio fallback, Obsidian feedback, or error)
         self.audio_status_label = QLabel("")
         self.audio_status_label.setWordWrap(True)
         self.audio_status_label.setStyleSheet("color: #f6ad55; font-size: 11px;")
@@ -188,14 +215,43 @@ class PopupWidget(QWidget):
         self.details_frame.setVisible(not self.details_frame.isVisible())
         self.adjustSize()
 
+    def _show_status(self, message: str, is_warning: bool = False) -> None:
+        if not message:
+            self.audio_status_label.hide()
+        else:
+            color = "#f6ad55" if is_warning else "#9ae6b4"
+            prefix = "⚠️ " if is_warning else "✓ "
+            self.audio_status_label.setStyleSheet(f"color: {color}; font-size: 11px;")
+            self.audio_status_label.setText(f"{prefix}{message}")
+            self.audio_status_label.show()
+        self.adjustSize()
+
     def _on_audio_state_changed(self, button_text: str, warning_text: str) -> None:
         self.btn_play.setText(button_text)
-        if warning_text:
-            self.audio_status_label.setText(f"⚠️ {warning_text}")
-            self.audio_status_label.show()
-        else:
-            self.audio_status_label.hide()
-        self.adjustSize()
+        self._show_status(warning_text, is_warning=bool(warning_text))
+
+    def open_in_obsidian(self) -> None:
+        try:
+            result = self.obsidian_service.open_or_create_study_note(
+                phrase=self.phrase,
+                config=self.config_provider(),
+                all_phrases=self.phrases_provider(),
+            )
+            self._show_status(result.message, is_warning=not result.opened)
+        except Exception as e:
+            self._show_status(f"Obsidian: {e}", is_warning=True)
+
+    def copy_obsidian_link(self) -> None:
+        payload = self.obsidian_service.format_clipboard_payload(
+            phrase=self.phrase,
+            config=self.config_provider(),
+        )
+        clipboard = QApplication.clipboard()
+        if clipboard is not None:
+            clipboard.setText(payload)
+        self.btn_copy_link.setText("✅ Link Copiado!")
+        self._show_status("Wikilink e link obsidian:// copiados para a área de transferência.")
+        QTimer.singleShot(1800, lambda: self.btn_copy_link.setText("🔗 Copiar Link"))
 
     def closeEvent(self, event) -> None:
         self.audio_player.stop()

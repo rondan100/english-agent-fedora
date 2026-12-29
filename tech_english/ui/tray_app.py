@@ -4,9 +4,10 @@ import sys
 
 from PySide6.QtCore import QObject, Qt, QTimer, Signal
 from PySide6.QtGui import QAction, QColor, QFont, QIcon, QPainter, QPixmap
-from PySide6.QtWidgets import QApplication, QMenu, QSystemTrayIcon
+from PySide6.QtWidgets import QApplication, QMenu, QMessageBox, QSystemTrayIcon
 
 from tech_english.config import AppConfig, ConfigRepository
+from tech_english.obsidian import ObsidianService
 from tech_english.phrases import GeminiPhraseGenerator, PhraseRepository
 from tech_english.tts import AudioPlayer, TTSService
 from .dialogs import AIGeneratorDialog, SettingsDialog
@@ -27,6 +28,7 @@ class TechEnglishTrayApp:
         tts_service: TTSService | None = None,
         audio_player: AudioPlayer | None = None,
         ai_generator: GeminiPhraseGenerator | None = None,
+        obsidian_service: ObsidianService | None = None,
     ):
         self.app = QApplication.instance() or QApplication(sys.argv)
         self.app.setQuitOnLastWindowClosed(False)
@@ -37,6 +39,7 @@ class TechEnglishTrayApp:
         self.tts_service = tts_service or TTSService()
         self.audio_player = audio_player or AudioPlayer()
         self.ai_generator = ai_generator or GeminiPhraseGenerator()
+        self.obsidian_service = obsidian_service or ObsidianService()
 
         self.bridge = _SignalBridge()
         self.bridge.show_popup_signal.connect(self.trigger_popup)
@@ -74,13 +77,17 @@ class TechEnglishTrayApp:
         self.act_pause.triggered.connect(self.toggle_pause)
         menu.addAction(self.act_pause)
 
-        act_config = QAction("Configurações (Intervalo, Voz e IA)...", self.app)
+        act_config = QAction("Configurações (Intervalo, Voz, IA e Obsidian)...", self.app)
         act_config.triggered.connect(self.open_config_dialog)
         menu.addAction(act_config)
 
         act_ai = QAction("Gerar Frase com Gemini (IA)", self.app)
         act_ai.triggered.connect(self.open_ai_dialog)
         menu.addAction(act_ai)
+
+        act_obsidian_export = QAction("📚 Exportar Banco para o Obsidian", self.app)
+        act_obsidian_export.triggered.connect(self.export_to_obsidian)
+        menu.addAction(act_obsidian_export)
 
         menu.addSeparator()
 
@@ -148,6 +155,34 @@ class TechEnglishTrayApp:
         )
         dialog.exec()
 
+    def export_to_obsidian(self) -> None:
+        if not self.config.obsidian_vault_path.strip():
+            reply = QMessageBox.question(
+                None,
+                "Configurar Vault do Obsidian",
+                "Informe a pasta local do seu Vault do Obsidian nas Configurações para exportar "
+                "o Study Hub e todas as notas de estudo.\n\nDeseja abrir as Configurações agora?",
+                QMessageBox.Yes | QMessageBox.No,
+            )
+            if reply == QMessageBox.Yes:
+                self.open_config_dialog()
+            return
+
+        try:
+            result = self.obsidian_service.export_all_phrases(
+                phrases=self.phrase_repo.phrases,
+                config=self.config,
+                open_hub=True,
+            )
+            self.tray_icon.showMessage(
+                "Obsidian Exportado",
+                f"{result.phrases_exported} frases exportadas em {result.notes_written} notas (Hub aberto no Obsidian).",
+                QSystemTrayIcon.Information,
+                4000,
+            )
+        except Exception as e:
+            QMessageBox.warning(None, "Erro ao Exportar para o Obsidian", str(e))
+
     def trigger_popup(self) -> None:
         if self.popup:
             self.popup.close()
@@ -157,7 +192,9 @@ class TechEnglishTrayApp:
             phrase=phrase,
             tts_service=self.tts_service,
             audio_player=self.audio_player,
+            obsidian_service=self.obsidian_service,
             config_provider=lambda: self.config,
+            phrases_provider=lambda: self.phrase_repo.phrases,
             on_repeat=self.phrase_repo.requeue,
         )
         self.popup.show()
